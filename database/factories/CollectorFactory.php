@@ -18,7 +18,11 @@ class CollectorFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'code' => fake()->unique()->bothify('COL-####'),
+            'name' => fake()->name(),
+            'phone' => fake()->phoneNumber(),
+            'address' => fake()->address(),
+            'status' => 'active',
         ];
     }
 }

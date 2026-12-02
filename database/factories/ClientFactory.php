@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Client;
+use App\Models\Collector;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,11 @@ class ClientFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'collector_id' => Collector::factory(),
+            'name' => fake()->name(),
+            'phone' => fake()->phoneNumber(),
+            'address' => fake()->address(),
+            'status' => 'active',
         ];
     }
 }
