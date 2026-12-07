@@ -47,17 +47,23 @@ class User extends Authenticatable
         return $this->role === self::ROLE_COLOCADOR;
     }
 
+    public function recordedCapitalAssignments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany
+        (CapitalAssignment::class, 'admin_id');
+    }
+
     protected $fillable = [
-        'name', 
-        'email', 
-        'password', 
-        'role', 
-        'collector_id', 
+        'name',
+        'email',
+        'password',
+        'role',
+        'collector_id',
         'status'
     ];
 
     protected $hidden = [
-        'password', 
+        'password',
         'remember_token'
     ];
 }

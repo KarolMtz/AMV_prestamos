@@ -28,12 +28,16 @@ class Collector extends Model
         return $this->hasMany(Document::class);
     }
 
+    public function capitalAssignments(): HasMany
+    {
+        return $this->hasMany(CapitalAssignment::class);
+    }
+
     protected $fillable = [
-        'code', 
-        'name', 
-        'phone', 
-        'address', 
+        'code',
+        'name',
+        'phone',
+        'address',
         'status'
     ];
-
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CollectorController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CapitalAssignmentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -14,6 +15,12 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'role:admin,colocador'])->group(function () {
+
+    Route::get('/asignaciones', [
+        CapitalAssignmentController::class,
+        'index',
+    ])->name('capital-assignments.index');
+
     Route::get('/clientes', [ClientController::class, 'index'])
         ->name('clients.index');
 
@@ -47,6 +54,26 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/colocadores', [CollectorController::class, 'index'])
         ->name('collectors.index');
+
+    Route::get('/asignaciones/crear', [
+        CapitalAssignmentController::class,
+        'create',
+    ])->name('capital-assignments.create');
+
+    Route::post('/asignaciones', [
+        CapitalAssignmentController::class,
+        'store',
+    ])->name('capital-assignments.store');
+
+    Route::patch('/asignaciones/{assignment}/entregar', [
+        CapitalAssignmentController::class,
+        'markDelivered',
+    ])->name('capital-assignments.delivered');
+
+    Route::patch('/asignaciones/{assignment}/conciliar', [
+        CapitalAssignmentController::class,
+        'reconcile',
+    ])->name('capital-assignments.reconcile');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
