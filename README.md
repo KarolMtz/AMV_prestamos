@@ -1,58 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Préstamos AMV
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web para administrar clientes y créditos de AMV. El objetivo es centralizar la operación y, en una fase futura, ofrecer una API REST para una aplicación móvil en Flutter.
 
-## About Laravel
+## Stack y arquitectura prevista
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** Laravel con PHP.
+- **Base de datos:** MySQL.
+- **Interfaz web:** Blade y Laravel Breeze; no se utiliza Livewire.
+- **App móvil (futura):** Flutter consumiendo una API REST de Laravel.
+- **Acceso:** roles diferenciados y aislamiento de datos; cada colocador debe consultar únicamente sus propios clientes y créditos.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Avances implementados
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Inventario de lo que está actualmente versionado en la rama principal del repositorio:
 
-## Learning Laravel
+### Vistas Blade
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Inicio:** `resources/views/welcome.blade.php`.
+- **Dashboard:** `resources/views/dashboard.blade.php` (vista base del panel).
+- **Autenticación** (`resources/views/auth/`): inicio de sesión, registro, confirmación de contraseña, recuperación y restablecimiento de contraseña, y verificación de correo.
+- **Perfil** (`resources/views/profile/`): edición del perfil, actualización de información y contraseña, y eliminación de cuenta.
+- **Layouts** (`resources/views/layouts/`): layouts para usuarios autenticados y visitantes, además de navegación.
+- **Componentes reutilizables** (`resources/views/components/`): logo, botones, campos de formulario, mensajes de validación, navegación, dropdown y modal.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Backend y rutas
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Laravel Breeze aporta los flujos y controladores de autenticación.
+- `ProfileController` gestiona la edición, actualización y eliminación del perfil.
+- Las rutas actuales incluyen la página de inicio, dashboard protegido por autenticación y verificación de correo, y gestión de perfil para usuarios autenticados.
+- Está versionado el modelo `User` y la fábrica `UserFactory`.
 
-## Agentic Development
+### Base de datos versionada
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Migraciones base de Laravel para usuarios, caché y trabajos en cola.
+- Migración para registrar actividad.
+- Migración para agregar el rol a usuarios.
+- Migración para crear la tabla de colocadores.
 
-```bash
-composer require laravel/boost --dev
+## Alcance pendiente
 
-php artisan boost:install
-```
+En la rama principal aún no se encuentran versionados los módulos funcionales de clientes, documentos y créditos, sus pantallas de administración, ni una API REST. Tampoco se observan políticas o middleware de autorización que implementen el aislamiento de datos descrito en la arquitectura; deben completarse antes de considerar esos requisitos implementados.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+> **Nota sobre el inventario:** el registro inicial de avances compartido menciona migraciones, modelos, factories y seeders de clientes y documentos, además de un controlador de clientes. Esos archivos no aparecen en la versión actual de la rama principal inspeccionada. Si ya existen en el entorno local, conviene agregarlos y subirlos al repositorio para que este documento refleje el estado compartido del proyecto.
 
-## Contributing
+## Ejecutar localmente
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Instalar dependencias de PHP y JavaScript.
+2. Copiar `.env.example` a `.env` y configurar la conexión a MySQL.
+3. Generar la clave de la aplicación y ejecutar las migraciones.
+4. Iniciar el servidor de desarrollo de Laravel y Vite.
 
-## Code of Conduct
+No se publican credenciales de prueba en este documento. Mantén las contraseñas en un entorno local seguro y crea los usuarios de prueba mediante seeders o configuración local.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Siguiente etapa sugerida
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Confirmar y versionar los avances locales de clientes y documentos.
+2. Completar el módulo de clientes y diseñar el módulo de créditos y pagos.
+3. Aplicar autorización por rol y aislamiento de datos por colocador.
+4. Agregar pruebas para permisos, acceso a datos y flujos principales.
+5. Definir y construir la API REST para la futura integración con Flutter.
