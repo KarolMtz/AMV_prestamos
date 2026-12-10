@@ -17,8 +17,6 @@ class CapitalAssignmentController extends Controller
     public function index(Request $request): View
     {
 
-    (auth()->user()?->only('id', 'email', 'role'));
-
         Gate::authorize('viewAny', CapitalAssignment::class);
 
         $user = $request->user();

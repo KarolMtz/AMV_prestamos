@@ -5,6 +5,7 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CapitalAssignmentController;
+use App\Http\Controllers\LoanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,6 +22,13 @@ Route::middleware(['auth', 'role:admin,colocador'])->group(function () {
         'index',
     ])->name('capital-assignments.index');
 
+    Route::get('/prestamos', [LoanController::class, 'index'])
+        ->name('loans.index');
+
+    Route::get('/prestamos/{loan}', [LoanController::class, 'show'])
+        ->whereNumber('loan')
+        ->name('loans.show');
+
     Route::get('/clientes', [ClientController::class, 'index'])
         ->name('clients.index');
 
@@ -31,6 +39,12 @@ Route::middleware(['auth', 'role:admin,colocador'])->group(function () {
 Route::middleware(['auth', 'role:colocador'])->group(function () {
     Route::get('/clientes/crear', [ClientController::class, 'create'])
         ->name('clients.create');
+
+    Route::get('/prestamos/crear', [LoanController::class, 'create'])
+        ->name('loans.create');
+
+    Route::post('/prestamos', [LoanController::class, 'store'])
+        ->name('loans.store');
 
     Route::post('/clientes', [ClientController::class, 'store'])
         ->name('clients.store');

@@ -24,9 +24,16 @@ class Client extends Model
         return $this->hasMany(Document::class);
     }
 
-    protected $fillable = ['collector_id', 
-    'name', 
-    'phone', 
-    'address', 
-    'status'];
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
+    protected $fillable = [
+        'collector_id',
+        'name',
+        'phone',
+        'address',
+        'status'
+    ];
 }

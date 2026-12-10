@@ -7,8 +7,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+
 
 class User extends Authenticatable
 {
@@ -49,8 +51,12 @@ class User extends Authenticatable
 
     public function recordedCapitalAssignments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany
-        (CapitalAssignment::class, 'admin_id');
+        return $this->hasMany(CapitalAssignment::class, 'admin_id');
+    }
+
+    public function approvedLoans(): HasMany
+    {
+        return $this->hasMany(Loan::class, 'approved_by_user_id');
     }
 
     protected $fillable = [

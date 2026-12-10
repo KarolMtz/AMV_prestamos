@@ -33,6 +33,16 @@ class Collector extends Model
         return $this->hasMany(CapitalAssignment::class);
     }
 
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
+    public function conditions(): HasMany
+    {
+        return $this->hasMany(CollectorCondition::class);
+    }
+
     protected $fillable = [
         'code',
         'name',
