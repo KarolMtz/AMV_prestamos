@@ -75,4 +75,9 @@ class Loan extends Model
     {
         return $this->hasMany(LoanInstallment::class)->orderBy('numero');
     }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(LoanPayment::class);
+    }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CapitalAssignmentController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\LoanPaymentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,12 +41,6 @@ Route::middleware(['auth', 'role:colocador'])->group(function () {
     Route::get('/clientes/crear', [ClientController::class, 'create'])
         ->name('clients.create');
 
-    Route::get('/prestamos/crear', [LoanController::class, 'create'])
-        ->name('loans.create');
-
-    Route::post('/prestamos', [LoanController::class, 'store'])
-        ->name('loans.store');
-
     Route::post('/clientes', [ClientController::class, 'store'])
         ->name('clients.store');
 
@@ -57,6 +52,16 @@ Route::middleware(['auth', 'role:colocador'])->group(function () {
 
     Route::patch('/clientes/{client}/desactivar', [ClientController::class, 'archive'])
         ->name('clients.archive');
+
+    Route::get('/prestamos/crear', [LoanController::class, 'create'])
+        ->name('loans.create');
+
+    Route::post('/prestamos', [LoanController::class, 'store'])
+        ->name('loans.store');
+
+    Route::post('/prestamos/{loan}/pagos', [LoanPaymentController::class, 'store'])
+        ->whereNumber('loan')
+        ->name('loans.payments.store');
 });
 
 Route::middleware('auth')->group(function () {

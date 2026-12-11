@@ -21,10 +21,15 @@ class LoanCalculationService
             ])
             ->sum('monto');
 
-        $committed = Loan::query()
-            ->where('collector_id', $collector->id)
-            ->where('estatus', Loan::STATUS_ACTIVE)
-            ->sum('capital');
+        $committed = \App\Models\LoanInstallment::query()
+            ->whereHas('loan', function ($query) use ($collector) {
+                $query->where('collector_id', $collector->id)
+                    ->where('estatus', Loan::STATUS_ACTIVE);
+            })
+            ->selectRaw(
+                'COALESCE(SUM(capital_programado - capital_pagado), 0) as saldo'
+            )
+            ->value('saldo');
 
         return number_format(max(0, (float) $assigned - (float) $committed), 2, '.', '');
     }

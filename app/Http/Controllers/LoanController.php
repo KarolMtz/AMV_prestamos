@@ -155,6 +155,8 @@ class LoanController extends Controller
             'collector',
             'approvedBy',
             'installments',
+            'payments.registeredBy',
+            'payments.allocations.installment',
         ]);
 
         return view('loans.show', compact('loan'));
