@@ -11,6 +11,8 @@
                 class="rounded-lg bg-white p-6 shadow-sm space-y-5">
                 @csrf
 
+                
+
                 <div>
                     <label for="collector_id" class="block font-medium text-sm text-gray-700">
                         Colocador

@@ -34,6 +34,7 @@ Route::middleware(['auth', 'role:admin,colocador'])->group(function () {
         ->name('clients.index');
 
     Route::get('/clientes/{client}', [ClientController::class, 'show'])
+        ->whereNumber('client')
         ->name('clients.show');
 });
 
@@ -45,12 +46,15 @@ Route::middleware(['auth', 'role:colocador'])->group(function () {
         ->name('clients.store');
 
     Route::get('/clientes/{client}/editar', [ClientController::class, 'edit'])
+        ->whereNumber('client')
         ->name('clients.edit');
 
     Route::put('/clientes/{client}', [ClientController::class, 'update'])
+        ->whereNumber('client')
         ->name('clients.update');
 
     Route::patch('/clientes/{client}/desactivar', [ClientController::class, 'archive'])
+        ->whereNumber('client')
         ->name('clients.archive');
 
     Route::get('/prestamos/crear', [LoanController::class, 'create'])
@@ -74,15 +78,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/colocadores', [CollectorController::class, 'index'])
         ->name('collectors.index');
 
-    Route::get('/asignaciones/crear', [
-        CapitalAssignmentController::class,
-        'create',
-    ])->name('capital-assignments.create');
+    Route::get('/asignaciones/crear', [CapitalAssignmentController::class, 'create'])
+        ->name('capital-assignments.create');
 
-    Route::post('/asignaciones', [
-        CapitalAssignmentController::class,
-        'store',
-    ])->name('capital-assignments.store');
+    Route::post('/asignaciones', [CapitalAssignmentController::class, 'store'])
+        ->name('capital-assignments.store');
 
     Route::patch('/asignaciones/{assignment}/entregar', [
         CapitalAssignmentController::class,
@@ -93,6 +93,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         CapitalAssignmentController::class,
         'reconcile',
     ])->name('capital-assignments.reconcile');
+
+    Route::get('/asignaciones', [CapitalAssignmentController::class, 'index'])
+        ->name('admin.assignments.index');
 });
 
 require __DIR__ . '/auth.php';
