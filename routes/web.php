@@ -66,6 +66,10 @@ Route::middleware(['auth', 'role:colocador'])->group(function () {
     Route::post('/prestamos/{loan}/pagos', [LoanPaymentController::class, 'store'])
         ->whereNumber('loan')
         ->name('loans.payments.store');
+
+    Route::patch('/prestamos/{loan}/aprobar', [LoanController::class, 'approveByCollector'])
+        ->whereNumber('loan')
+        ->name('loans.approve-collector');
 });
 
 Route::middleware('auth')->group(function () {
@@ -96,6 +100,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
 
     Route::get('/asignaciones', [CapitalAssignmentController::class, 'index'])
         ->name('admin.assignments.index');
+
+    Route::patch('/prestamos/{loan}/aprobar-empresa', [LoanController::class, 'approveByCompany'])
+        ->whereNumber('loan')
+        ->name('loans.approve-company');
 });
 
 require __DIR__ . '/auth.php';

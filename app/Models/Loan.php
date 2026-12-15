@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Loan extends Model
 {
     public const STATUS_ACTIVE = 'activo';
+    public const STATUS_PENDING_COMPANY = 'pendiente_empresa';
+    public const STATUS_PENDING_COLLECTOR = 'pendiente_colocador';
     public const STATUS_COMPLETED = 'liquidado';
     public const STATUS_CANCELLED = 'cancelado';
 
@@ -79,5 +81,10 @@ class Loan extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(LoanPayment::class);
+    }
+
+    public function companyApprovedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'company_approved_by_user_id');
     }
 }

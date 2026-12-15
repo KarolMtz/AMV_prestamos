@@ -40,6 +40,30 @@
                 </dl>
             </div>
 
+            @can('approveByCompany', $loan)
+                <form method="POST" action="{{ route('loans.approve-company', $loan) }}"
+                    class="rounded-lg bg-white p-6 shadow-sm">
+                    @csrf
+                    @method('PATCH')
+                    <p class="mb-4">Este crédito está pendiente de aprobación de la empresa.</p>
+                    <button type="submit" class="rounded bg-indigo-600 px-4 py-2 text-black">
+                        Aprobar crédito como empresa
+                    </button>
+                </form>
+            @endcan
+
+            @can('approveByCollector', $loan)
+                <form method="POST" action="{{ route('loans.approve-collector', $loan) }}"
+                    class="rounded-lg bg-white p-6 shadow-sm">
+                    @csrf
+                    @method('PATCH')
+                    <p class="mb-4">La empresa aprobó el crédito. El colocador asignado puede activarlo.</p>
+                    <button type="submit" class="rounded bg-indigo-600 px-4 py-2 text-black">
+                        Aprobar y activar como colocador
+                    </button>
+                </form>
+            @endcan
+
             <div class="overflow-x-auto rounded-lg bg-white p-6 shadow-sm">
                 <h3 class="mb-4 text-lg font-semibold">Calendario de pagos</h3>
 
@@ -127,7 +151,7 @@
                                 <textarea id="notas" name="notas" maxlength="2000" class="mt-1 block w-full rounded-md border-gray-300">{{ old('notas') }}</textarea>
                             </div>
 
-                            <button type="submit" class="rounded bg-indigo-600 px-4 py-2 text-white">
+                            <button type="submit" class="rounded bg-indigo-600 px-4 py-2 text-black">
                                 Registrar pago
                             </button>
                         </form>
@@ -158,6 +182,8 @@
 
 
             </div>
+
+
         </div>
     </div>
 </x-app-layout>

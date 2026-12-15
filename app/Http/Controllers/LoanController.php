@@ -122,7 +122,7 @@ class LoanController extends Controller
                 'collector_id' => $collector->id,
                 'loan_rate_id' => $rate->id,
                 'collector_condition_id' => $condition->id,
-                'approved_by_user_id' => $user->id,
+                'approved_by_user_id' => null,
                 'capital' => $validated['capital'],
                 'quincenas' => $validated['quincenas'],
                 'tasa_aplicada_pct' => $rate->tasa_total_pct,
@@ -132,8 +132,8 @@ class LoanController extends Controller
                 'total_pagar' => $calculated['total_pagar'],
                 'primer_vencimiento' => $validated['primer_vencimiento'],
                 'regla_calendario' => 'cada_14_dias',
-                'estatus' => Loan::STATUS_ACTIVE,
-                'aprobado_en' => now(),
+                'estatus' => Loan::STATUS_PENDING_COMPANY,
+                'aprobado_en' => null,
                 'notas' => $validated['notas'] ?? null,
             ]);
 
@@ -143,7 +143,45 @@ class LoanController extends Controller
         });
 
         return to_route('loans.show', $loan)
-            ->with('status', 'Crédito registrado y aprobado inmediatamente.');
+            ->with('status', 'Crédito enviado a la empresa para su aprobación.');
+    }
+
+    public function approveByCompany(Request $request, Loan $loan): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+        Gate::authorize('approveByCompany', $loan);
+
+        DB::transaction(function () use ($loan, $user): void {
+            $lockedLoan = Loan::query()->lockForUpdate()->findOrFail($loan->id);
+            abort_unless($lockedLoan->estatus === Loan::STATUS_PENDING_COMPANY, 422);
+            $lockedLoan->update([
+                'company_approved_by_user_id' => $user->id,
+                'company_approved_at' => now(),
+                'estatus' => Loan::STATUS_PENDING_COLLECTOR,
+            ]);
+        });
+
+        return back()->with('status', 'Aprobado por la empresa; pendiente del colocador.');
+    }
+
+    public function approveByCollector(Request $request, Loan $loan): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+        Gate::authorize('approveByCollector', $loan);
+
+        DB::transaction(function () use ($loan, $user): void {
+            $lockedLoan = Loan::query()->lockForUpdate()->findOrFail($loan->id);
+            abort_unless($lockedLoan->estatus === Loan::STATUS_PENDING_COLLECTOR, 422);
+            $lockedLoan->update([
+                'approved_by_user_id' => $user->id,
+                'aprobado_en' => now(),
+                'estatus' => Loan::STATUS_ACTIVE,
+            ]);
+        });
+
+        return back()->with('status', 'Crédito aprobado por el colocador y activado.');
     }
 
     public function show(Loan $loan): View
@@ -157,6 +195,7 @@ class LoanController extends Controller
             'installments',
             'payments.registeredBy',
             'payments.allocations.installment',
+            'companyApprovedBy'
         ]);
 
         return view('loans.show', compact('loan'));

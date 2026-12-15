@@ -10,8 +10,7 @@
             @endif
 
             @can('create', \App\Models\Loan::class)
-                <a href="{{ route('loans.create') }}"
-                   class="mb-4 inline-block rounded bg-indigo-600 px-4 py-2 text-white">
+                <a href="{{ route('loans.create') }}" class="mb-4 inline-block rounded bg-indigo-600 px-4 py-2 text-white">
                     Registrar crédito
                 </a>
             @endcan
@@ -29,6 +28,7 @@
                                 <th class="p-3 text-left">Plazo</th>
                                 <th class="p-3 text-left">Total</th>
                                 <th class="p-3 text-left">Estado</th>
+                                <th class="p-3 text-left">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,6 +44,12 @@
                                     <td class="p-3">{{ $loan->quincenas }} quincenas</td>
                                     <td class="p-3">${{ number_format((float) $loan->total_pagar, 2) }}</td>
                                     <td class="p-3">{{ ucfirst($loan->estatus) }}</td>
+                                    <td class="p-3">
+                                        <a href="{{ route('loans.show', $loan) }}"
+                                            class="inline-block rounded bg-indigo-600 px-3 py-2 text-sm text-black hover:bg-indigo-700">
+                                            Ver / revisar crédito
+                                        </a>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

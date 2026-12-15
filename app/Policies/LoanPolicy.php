@@ -54,7 +54,7 @@ class LoanPolicy
     public function cancel(User $user, Loan $loan): bool
     {
         return $this->update($user, $loan);
-    }    
+    }
 
     /**
      * Determine whether the user can delete the model.
@@ -78,5 +78,20 @@ class LoanPolicy
     public function forceDelete(User $user, Loan $loan): bool
     {
         return false;
+    }
+
+    public function approveByCompany(User $user, Loan $loan): bool
+    {
+        return $user->isAdmin()
+            && $user->status === 'active'
+            && $loan->estatus === Loan::STATUS_PENDING_COMPANY;
+    }
+
+    public function approveByCollector(User $user, Loan $loan): bool
+    {
+        return $user->isCollector()
+            && $user->status === 'active'
+            && $user->collector_id === $loan->collector_id
+            && $loan->estatus === Loan::STATUS_PENDING_COLLECTOR;
     }
 }
